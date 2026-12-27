@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+from inkbatch_vcr import NativeSurface
+
 from bench.early import OPTIONAL
 from bench.fetch import check, verify
 from bench.run import CASES, labels
@@ -13,7 +15,6 @@ from inkbatch import Refresh, Surface, plan
 from inkbatch.__main__ import load_model
 from inkbatch.progressive import Progressive
 from inkbatch.refresh import dependencies
-from inkbatch_vcr import NativeSurface
 
 
 def digest(a):

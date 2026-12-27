@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InkBatch • Patch review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#112a36;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:24px 34px 48px}header,.hstack,.fields,.legend,.meta,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #bccbc7;padding-bottom:15px;margin-bottom:22px;justify-content:space-between}
+.brand{font-weight:770;font-size:21px;letter-spacing:-.7px}.icon{display:inline-block;width:19px;height:19px;background:conic-gradient(#c28b45 25%,#255160 0 50%,#008776 0 75%,#bbd2c4 0);margin-right:9px;vertical-align:-1px}
+small,.over{font:700 11px/1.5 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#196658}
+h1{font:normal clamp(30px,4.1vw,51px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:0 0 10px}p{margin:5px 0 12px;color:#445958}h2{font-size:19px;letter-spacing:-.45px;margin:0 0 6px}
+button,select{font:inherit;font-weight:550;color:inherit;border-radius:7px;padding:8px 12px;background:#fff;border:1px solid #c2ceca;cursor:pointer;min-height:39px}
+button:hover,select:hover{background:#ebf5ef}button[aria-pressed=true],.primary{background:#006b60;color:white;border-color:#006b60}.primary:hover{background:#00564d}
+:focus-visible{outline:3px solid #af6218;outline-offset:3px}label{font-size:13px;font-weight:600;color:#3f5654}label select{display:block;margin-top:4px;font-size:14px}fieldset{padding:0;border:none;margin:0}legend{font-weight:600;font-size:13px;color:#3f5654;padding:0;margin-bottom:4px}
+.fields{margin:21px 0 18px;align-items:flex-end;gap:12px 20px}.fields button{font-size:14px}.box{background:#fff;border:1px solid #d9e1dc;border-radius:13px;padding:20px;box-shadow:0 2px 8px #16473405}
+.bar{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px}input{accent-color:#006b60;cursor:pointer}.bar input{width:98%;min-width:80px}#budget{font-weight:700;font-size:19px;min-width:136px}#budget small{display:block;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:17px}
+figure{margin:0}figcaption{font-weight:680;font-size:15px;margin-bottom:7px;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}figure:nth-child(3){color:#006c60}canvas{display:block;width:100%;aspect-ratio:1;border-radius:5px;image-rendering:pixelated;background:#d7dedf}
+.cap{margin-top:7px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:#526866}
+.legend{margin:16px 0 8px;gap:9px 20px;color:#364e52;font-size:13px}.legend b{display:inline-block;width:12px;height:12px;border:1px solid #112a3618;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.meta{justify-content:space-between;font-size:13px;color:#415557;border-top:1px solid #d9dfda;padding-top:12px;margin-top:15px}.meta label{display:flex;gap:5px;align-items:center}.notice{color:#00655b;background:#e5f3ec;padding:10px 13px;border-radius:6px;margin:15px 0 0;font-size:14px}
+.twins{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin-top:18px}.twins p,.desc{font-size:14px}.twins section{min-width:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 5px;border-bottom:1px solid #dbe2dd;text-align:right}th:first-child,td:first-child{text-align:left}td:last-child{color:#00685c;font-weight:700}tfoot{font-weight:700}
+.metric{font:400 42px/1.1 Georgia;color:#00665c;margin:12px 0}.rest{color:#506665;font-size:13px}.meta button{font-size:13px;padding:5px 10px;min-height:33px}
+details{margin:18px 0}summary{font-weight:680;cursor:pointer}details p{margin-top:12px}a{color:#00685c}footer{font-size:12px;color:#586665}.hstack{gap:6px}
+@media(max-width:860px){main{padding:16px}.grid,.twins{grid-template-columns:1fr 1fr}.twins{grid-template-columns:1fr}.fields{gap:10px}.bar{grid-template-columns:auto 1fr}.bar button{font-size:13px}.box{padding:14px}}
+@media(max-width:510px){.fields button,.fields select{font-size:12px;padding:7px 8px}.grid{gap:14px 9px}main{padding:11px}.box{padding:12px}table{font-size:12px}header small{letter-spacing:.7px;font-size:10px}.bar{gap:5px}.cap{font-size:11px}figcaption{font-size:13px}.meta{gap:9px}.legend{font-size:12px;gap:7px}.metric{font-size:35px}#budget{min-width:102px;font-size:16px}h1{letter-spacing:-.7px}}
+</style>
+<main>
+<header><div class="brand"><i class="icon"></i>InkBatch</div><a href="./focus.html">Try Focus Mode</a><small>Offline experiment &nbsp; / &nbsp; 27 Dec 2026</small></header>
+<h1>Which patches finish first?</h1>
+<p>Move through the same model run in three tile orders. Blue-grey pixels still need more evidence. Gold marks a positive prediction.</p>
+<div class="fields">
+<fieldset><legend>Scroll</legend><div class="hstack" id="scrolls"><button>PHerc. 814</button><button>PHerc. 139</button><button>PHerc. 1667</button></div></fieldset>
+<label>Model<select id="model"><option>Reader v3</option><option>Reader v4</option><option>Argus v3</option></select></label>
+<label>Region · row, column<select id="region"></select></label>
+<label>Field of view<select id="zoom"><option>384 × 384</option><option>128 × 128</option></select></label>
+<button id="example">Selected example</button>
+</div>
+<div class="box">
+<div class="bar"><div id="budget"></div><input type="range" id="step" min="0" value="10" max="20" aria-label="Model calls used"><button id="half">Halfway</button><button id="end">Finished</button></div>
+<div class="grid">
+<figure><figcaption>Before · Weight <span id="r0"></span></figcaption><canvas id="c0" aria-label="Default weight order"></canvas><div class="cap" id="k0"></div></figure>
+<figure><figcaption>Area control <span id="r1"></span></figcaption><canvas id="c1" aria-label="Area order"></canvas><div class="cap" id="k1"></div></figure>
+<figure><figcaption>After · Patch <span id="r2"></span></figcaption><canvas id="c2" aria-label="Patch order"></canvas><div class="cap" id="k2"></div></figure>
+<figure><figcaption id="reference">Public labels</figcaption><canvas id="c3" aria-label="Reference map"></canvas><div class="cap" id="k3"></div></figure>
+</div>
+<div class="legend"><span><b style="--c:#102635"></b>Negative</span><span><b style="--c:#ffe39f"></b>Positive</span><span><b style="--c:#637892"></b>Pending</span><span><b style="--c:#d7dedf"></b>Unsampled or unlabelled</span></div>
+<div class="meta"><span id="coords"></span><label><input type="checkbox" id="gridlines">32 px grid</label><label><input type="checkbox" id="full">Show final model in panel four</label></div>
+<div class="notice" id="diff" role="status"></div>
+<p class="desc" style="margin:10px 0 0">Counts above the images cover all sampled regions on this scroll. A complete 32 × 32 patch has no pending pixels and at least 32 public ink labels. The labels are used only for scoring.</p>
+</div>
+<div class="twins">
+<section class="box"><small>Same budget · all scrolls</small><h2>Halfway through each run</h2><table><thead><tr><th>Scroll</th><th>Eligible</th><th>Weight</th><th>Area</th><th>Patch</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
+<p class="rest" style="margin-top:12px">The table stays at 7, 10 and 16 calls. The image slider changes only the selected scroll. All halfway gains over weight occur on PHerc. 139.</p></section>
+<section class="box"><small>Separate focus test · selected region</small><h2>What if a reader picks this region?</h2>
+<div id="focus"></div>
+<p class="rest">This trial starts a quarter of the way through patch order, rounded down. It counts extra model calls to finish every score in the central 128 × 128 region. The rest of the map waits. This test is independent of the slider.</p></section>
+</div>
+<details class="box"><summary>How to interpret the experiment</summary>
+<p>These are measured binary predictions from local CPU inference, with a cutoff of 0.50. They are not raw CT images. A pixel becomes visible when the unfinished tiles can no longer change its threshold decision. Both endpoints use the same blend as the finished model. A model can be confidently wrong.</p>
+<p>Weight ranks tiles by their contributions to the blend. Area ranks by how much of the requested regions each tile covers. Patch uses the same area ranking and breaks ties in favour of 32-pixel squares where an already evaluated tile predicted more positive pixels. The scheduler never sees public labels or future predictions. A patch may finish later as a result. The selected examples illustrate gains. For a delay, try Reader v3 on PHerc. 139 at call 4.</p>
+<p>The original sample covers 82 regions on three surfaces. These examples helped guide development. The three models share input conventions and may have seen these scrolls in training. Five absent source chunks on PHerc. 814 use the published zero fill. Coordinates are zero-based at the input resolution. Improvements measure earlier access, with no evidence yet of faster human reading or a new transcription.</p>
+<p>This file replays stored first-decision times offline. It sends no data. The source bundle includes the experiment, controls and exact setup.</p>
+</details>
+<footer>Vesuvius Challenge · 9 µm labels and CT data from Angelotti et al. · Reader v3 and v4 by domenicor046, Argus v3 by ruiconte, INT8 exports by archie-fox. Transformed maps under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> subject to <a href="https://scrollprize.org/data">source terms</a>. <a href="https://github.com/kiranrichdad-lab/inkbatch/blob/main/NOTICE.md">Credits</a> · <a href="https://github.com/kiranrichdad-lab/inkbatch/issues/new?title=Patch%20review%20trial">Report a reading trial</a></footer>
+</main>
+<script>
+'use strict';
+const experiments=/*PAYLOAD*/;
+const $=id=>document.getElementById(id);
+const palette=[[16,38,53],[255,227,159],[99,120,146],[215,222,223]];
+const buttons=Array.from($('scrolls').children);
+let scrollNo=1, exp, run, ticks, labels, final, lut, regions;
+function unpack(str,n){
+ const s=atob(str),a=new Uint8Array(n);let pos=0;
+ for(let i=0;i<s.length;i+=3){
+  const cnt=s.charCodeAt(i+1)+(s.charCodeAt(i+2)<<8);
+  a.fill(s.charCodeAt(i),pos,pos+cnt);pos+=cnt;
+ }
+ if(pos!==n)throw Error('Incorrect map length');
+ return a;
+}
+function select(index,start){
+ scrollNo=index; exp=experiments[index];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
+ const model=$('model').selectedIndex,prior=$('region').selectedIndex;
+ run=exp.models[model];
+ $('region').innerHTML=exp.coords.map(([a,c],j)=>'<option>'+j+' · '+a+', '+c+'</option>').join('');
+ $('region').selectedIndex=start?exp.start:prior;
+ $('step').max=run.total;
+ if(start)$('step').value=exp.at;
+ const n=exp.coords.length*16384;
+ ticks=run.ticks.map(x=>unpack(x,n));labels=unpack(run.truth,n);final=unpack(run.final,n);
+ regions=new Map(exp.coords.map(([a,c],i)=>[a+','+c,i]));
+ const totals=[0,0,0,0];
+ $('rows').innerHTML=experiments.map(ex=>{
+  const z=ex.models[model],nums=[z.n,...z.count.map(v=>v[z.total/2])];
+  nums.forEach((v,j)=>totals[j]+=v);
+  return '<tr><td>PHerc. '+ex.id+'</td><td>'+nums.join('</td><td>')+'</td></tr>';
+ }).join('');
+ $('totals').innerHTML='<tr><td>All</td><td>'+totals.join('</td><td>')+'</td></tr>';
+ position();
+}
+function position(){
+ const idx=$('region').selectedIndex, [y,x]=exp.coords[idx];
+ const wide=$('zoom').selectedIndex===0, margin=wide?128:0, size=wide?384:128;
+ $('coords').textContent='Top left · row '+(y-margin)+', column '+(x-margin)+'  ·  '+size+' × '+size+' px';
+ lut=new Int32Array(size*size).fill(-1);
+ for(let dy=-margin;dy<=margin;dy+=128)for(let dx=-margin;dx<=margin;dx+=128){
+  const j=regions.get((y+dy)+','+(x+dx));if(j===undefined)continue;
+  for(let r=0;r<128;r++)for(let c=0;c<128;c++)lut[(r+dy+margin)*size+c+dx+margin]=j*16384+r*128+c;
+ }
+ const [q,auto,focused]=run.focus[idx];
+ $('focus').innerHTML='<div class="metric">'+auto+' → '+focused+'</div><p>Additional calls with automatic order → with focus</p><p>At call '+q+', region '+idx+(auto?' needs '+focused+' more '+(focused===1?'tile.':'tiles.'):' already has every score.')+' '+(auto>focused?'Choosing it now saves '+(auto-focused)+' calls of waiting.':'There is no saving here.')+'</p>';
+ paint();
+}
+function paint(){
+ const step=Number($('step').value),size=Math.sqrt(lut.length);
+ $('budget').innerHTML='<small>Model calls</small>'+step+' of '+run.total;
+ for(let j=0;j<4;j++){
+  const canvas=$('c'+j);canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d'),im=ctx.createImageData(size,size),out=im.data;
+  let pending=0,sampled=0;
+  for(let i=0;i<lut.length;i++){
+   const p=lut[i];
+   const state=p<0?3:j===3?($('full').checked?final[p]:labels[p]):ticks[j][p]<=step?final[p]:2;
+   if(state===2)pending++;
+   if(state!==3)sampled++;
+   const rgb=palette[state];
+   out[i*4]=rgb[0];out[i*4+1]=rgb[1];out[i*4+2]=rgb[2];out[i*4+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+  if($('gridlines').checked){
+   ctx.fillStyle='rgba(45,175,150,.7)';
+   for(let i=32;i<size;i+=32){ctx.fillRect(i,0,1,size);ctx.fillRect(0,i,size,1)}
+  }
+  if(j!==3){
+   $('r'+j).textContent=run.count[j][step]+' / '+run.n;
+   $('k'+j).textContent=(100*(sampled-pending)/sampled).toFixed(1)+'% decided in view';
+  }else{
+   $('reference').textContent=$('full').checked?'Completed model':'Public labels';
+   $('k3').textContent=$('full').checked?'All '+run.total+' calls':'Only labelled positions';
+  }
+ }
+ const count=run.count.map(v=>v[step]),change=(a,b)=>a===b?'the same count as':Math.abs(a-b)+(a>b?' more than':' fewer than');
+ $('diff').textContent='At call '+step+' on PHerc. '+exp.id+', patch order finishes '+count[2]+' eligible patches. That’s '+change(count[2],count[0])+' weight and '+change(count[2],count[1])+' area.';
+}
+buttons.forEach((b,j)=>b.onclick=()=>select(j,true));
+$('model').onchange=()=>select(scrollNo,false);
+$('region').onchange=$('zoom').onchange=position;
+$('step').oninput=$('full').onchange=$('gridlines').onchange=paint;
+$('example').onclick=()=>{$('zoom').selectedIndex=0;select(scrollNo,true)};
+$('half').onclick=()=>{$('step').value=run.total/2;paint()};
+$('end').onclick=()=>{$('step').value=run.total;paint()};
+select(1,true);
+</script></html>
+

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>InkBatch · Focus Mode trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#102635;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:20px 28px}header,nav,.controls,.legend,.picks,figcaption{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header,figcaption{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #c7d3cc}
+strong.brand{font-size:21px;letter-spacing:-.6px}.brand:before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;background:conic-gradient(#c28b45 25%,#255160 0 50%,#008776 0 75%,#bbd2c4 0);vertical-align:-1px}
+a{color:#006c5c}nav{font-size:14px}h1{font:normal clamp(28px,4vw,42px)/1.11 Georgia,serif;letter-spacing:-.9px;margin:20px 0 9px}h2{font-size:19px;margin:0 0 5px}
+p{max-width:92ch;margin:5px 0 10px;color:#415859}.controls{margin:15px 0;align-items:end}label{font-size:12px;font-weight:660;color:#3b5553}
+button,select,.cta{font:600 14px system-ui;border-radius:7px;padding:10px 14px;border:1px solid #afbfba;background:white;color:#183a42;cursor:pointer;min-height:40px}
+select{display:block;margin-top:3px}button:hover,select:hover{background:#e4f1e8}.cta{color:#fff;background:#006a5a;display:inline-block;text-decoration:none}.cta:hover{background:#00483c}
+:focus-visible{outline:3px solid #c26912;outline-offset:3px}.controls span{margin-left:auto;align-self:end;font-weight:620;padding:9px 0;color:#086956}
+.panel{background:white;border:1px solid #d6e0da;border-radius:13px;padding:16px 24px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:752px;margin:0 auto}figure{margin:0}figcaption{font-weight:690;margin-bottom:7px}figcaption span{font-weight:500;font-size:13px;color:#4d6460}
+.image{position:relative}.image:after{content:"";position:absolute;inset:33.3333%;outline:2px solid #3effcf;box-shadow:0 0 0 3px #123a3a90;pointer-events:none}img{display:block;aspect-ratio:1;width:100%;background:#d7dedf;image-rendering:pixelated;border-radius:5px}
+.legend,.picks{justify-content:center}.legend{margin:14px 0;font-size:13px;color:#435a5b}.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;border:1px solid #0f292430}.picks button:disabled{cursor:default}.picks button[aria-pressed=true]{background:#0e6658;border-color:#0e6658;color:white}
+#result{border-top:1px solid #d6e0da;margin-top:16px;padding:16px 0 0}.reveal{max-width:560px;margin:13px auto}.light{font-size:13px;color:#4d625f}footer,details{font-size:13px;line-height:1.65;margin:17px 0;color:#466260}summary{font-size:15px;font-weight:650;cursor:pointer}#status{text-align:center;font-size:13px;max-width:none;margin:10px 0 0}#feedback{border-radius:9px;padding:13px;background:#eef5ef}
+@media(max-width:670px){main{padding:13px}.panel{padding:13px}.duo{gap:10px}.controls,.legend,.picks{gap:8px}button,select{font-size:13px;padding:8px 10px}.controls span{margin:0;font-size:13px}figcaption{font-size:14px;gap:3px}.picks{display:grid;grid-template-columns:1fr 1fr}.legend{font-size:12px}nav{font-size:13px}}
+</style></head>
+<body><main><header><strong class="brand">InkBatch</strong><nav><a href="./patches.html">Patch replay</a><a href="https://github.com/kiranrichdad-lab/inkbatch/blob/main/PATCHES.md">Code &amp; methods</a></nav></header>
+<h1>Which preview would you act on?</h1>
+<p>Look at the outlined square and its surroundings. Which view helps you decide whether to inspect that patch now or move on? Both used the same number of model calls. Choose once to reveal the methods and the final map.</p>
+<div class="controls">
+<label>Scroll<select id="scroll"><option>PHerc. 814</option><option selected>PHerc. 139</option><option>PHerc. 1667</option></select></label>
+<label>Ink model<select id="model"><option>Reader v3</option><option>Reader v4</option><option>Argus v3</option></select></label>
+<label>Region · row, column<select id="region"></select></label>
+<button id="shuffle">Another region</button><span id="budget"></span>
+</div>
+<section class="panel">
+<div class="duo">
+<figure><figcaption>View A <span id="labelA"></span></figcaption><div class="image"><img id="a" width="384" alt="First ink preview, with the central 128 square outlined"></div></figure>
+<figure><figcaption>View B <span id="labelB"></span></figcaption><div class="image"><img id="b" width="384" alt="Second ink preview of the same scroll region"></div></figure>
+</div>
+<div class="legend"><span><b style="--c:#ffe39f"></b>Positive</span><span><b style="--c:#102635"></b>Negative</span><span><b style="--c:#637892"></b>Pending</span><span><b style="--c:#d7dedf"></b>Unsampled or unlabelled</span><span><b style="--c:#3effcf"></b>Selected region</span></div>
+<div class="picks" id="answers"><button>View A</button><button>View B</button><button>Equally useful</button><button>Would still wait</button></div>
+<p id="status" role="status">Your choice stays on this device. Nothing is submitted automatically.</p>
+<div id="result" hidden><h2 id="heading"></h2>
+<p id="explain"></p>
+<div class="duo reveal">
+<figure><figcaption>Completed model</figcaption><div class="image"><img id="final" width="384" alt="Full-budget model prediction"></div></figure>
+<figure><figcaption>Public labels</figcaption><div class="image"><img id="truth" width="384" alt="Ink annotations with unlabelled areas grey"></div></figure></div>
+<div id="feedback"><h2>Would your decision hold up?</h2><p>Tell us what you would inspect or skip, and what changed after seeing the final map. A delay or a tie is useful. You can review and edit the report before posting it publicly on GitHub.</p>
+<a class="cta" id="reply" target="_blank" rel="noopener noreferrer">Review a GitHub report ↗</a>
+<p class="light" id="summary"></p></div>
+</div>
+</section>
+<details><summary>What is being compared?</summary>
+<p>Each view replays measured tile predictions from the same CPU model at cutoff 0.50. One continues automatic patch order. The other gives the central 128 × 128 region priority after the first quarter of calls, rounded down. Both are shown when the focused region has all its scores. Nearby regions may take longer. The frame is 384 × 384 at the source sampling level.</p>
+<p>Side assignment is random. The initial region for each model and scroll is sampled from regions still waiting for scores, including ties. Across the three scrolls the selector includes all 82 regions, even those already finished. A new selection resets the comparison. Seeing more of a region can give away the method. This is an exploratory preference test, not a controlled reading study. The public labels were excluded from scheduling. No new text or improved ink accuracy is claimed.</p>
+<p>Focus changes the order of inference. It leaves the final scores unchanged. PHerc. 814 uses five known missing keys pinned to the public zero fill. The model may have seen these surfaces during training.</p></details>
+<footer>InkBatch · Vesuvius Challenge 9 µm data from Angelotti et al. · Reader v3 and v4 by domenicor046, Argus v3 by ruiconte, INT8 exports by archie-fox. Derived maps under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> subject to <a href="https://scrollprize.org/data">source terms</a>. <a href="https://github.com/kiranrichdad-lab/inkbatch/blob/main/NOTICE.md">Attribution</a>. No analytics or automatic feedback collection.</footer>
+</main><script>
+'use strict';
+const cases=/*CASES*/;
+const el=id=>document.getElementById(id),sids=[814,139,1667],names=['Reader v3','Reader v4','Argus v3'];
+const choices=Array.from(el('answers').children),issue='https://github.com/kiranrichdad-lab/inkbatch/issues/new';
+let subset,item,flip;
+function imageAt(id,n){el(id).src='data:image/png;base64,'+item.images[n]}
+function show(){
+ item=subset[el('region').selectedIndex];
+ flip=Math.random()<0.5?0:1;
+ imageAt('a',flip);imageAt('b',1-flip);
+ el('result').hidden=true;
+ el('labelA').textContent='';el('labelB').textContent='';
+ el('budget').textContent=(item.start+item.extra)+' of '+item.total+' calls each';
+ el('status').textContent='Your choice stays on this device. Nothing is submitted automatically.';
+ el('reply').removeAttribute('href');
+ choices.forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+}
+function choose(j){
+ if(!el('result').hidden)return;
+ choices.forEach(b=>{b.disabled=true});
+ choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(j===k)));
+ const methods=['Automatic','Focus Mode'],answer=j<2?methods[flip^j]:choices[j].textContent;
+ el('labelA').textContent=methods[flip];el('labelB').textContent=methods[1-flip];
+ const r=item,tag='PHerc. '+r.scroll+' · '+names[r.model]+' · region '+r.region;
+ el('heading').textContent='Automatic '+r.auto+'  /  Focus '+r.extra+' additional calls';
+ el('explain').textContent='After call '+r.start+', the selected region '+(r.auto===0?'already had all its scores.':r.auto===r.extra?'finished equally soon either way.':'needed '+r.auto+' more calls in automatic order and '+r.extra+' with focus.')+' This measures the wait for complete scores. A binary decision may be visible sooner.';
+ imageAt('final',2);imageAt('truth',3);
+ el('summary').textContent=tag+' · row '+r.y+', column '+r.x+' · choice: '+answer;
+ const report=['Focus Mode trial, public replay',tag,'Row '+r.y+', column '+r.x+', threshold 0.50','Both views at '+(r.start+r.extra)+' of '+r.total+' calls. Selected region at call '+r.start+'.','View A = '+methods[flip]+', View B = '+methods[1-flip], 'My choice before checking the final map: '+answer,'','What I would inspect, defer or skip and why: ','Would the final map change that decision? ','What would make this useful in my workflow? '].join('\n');
+ el('reply').href=issue+'?title='+encodeURIComponent('[Focus trial] '+tag)+'&body='+encodeURIComponent(report);
+ el('status').textContent='Methods revealed below. Your choice is local until you post a report.';
+ el('result').hidden=false;
+}
+function shuffle(){
+ const available=subset.filter(x=>x.auto>0&&x!==item);
+ el('region').selectedIndex=available[Math.floor(Math.random()*available.length)].region;
+ show();
+}
+function reset(){
+ subset=cases.filter(c=>c.scroll===sids[el('scroll').selectedIndex]&&c.model===el('model').selectedIndex);
+ el('region').innerHTML=subset.map(c=>'<option>'+c.region+' · '+c.y+', '+c.x+'</option>').join('');
+ shuffle();
+}
+el('scroll').onchange=el('model').onchange=reset;el('region').onchange=show;el('shuffle').onclick=shuffle;
+choices.forEach((button,index)=>button.onclick=()=>choose(index));
+reset();
+</script></body></html>
