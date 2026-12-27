@@ -1,12 +1,24 @@
 # InkBatch | Review scroll regions while inference runs
 
+**[Try Focus Mode in your browser](https://kiranrichdad-lab.github.io/inkbatch/focus.html)** · [Replay every step](https://kiranrichdad-lab.github.io/inkbatch/patches.html) · [Results and reproduction](PATCHES.md)
+
+Select a scroll and a region. Compare two previews at the same call budget before revealing which one prioritised your selection. A tie or a reason to wait would help refine the tool. No installation, sign-in or GPU is needed to compare views.
+
+For Reader v3, focusing on one of 77 unfinished regions after a quarter of the run reduced the median wait for complete scores from eight additional model calls to two. Other regions can finish later. This is a scheduling measurement. We still need human reading trials.
+
+Use patch order to break ties with observed predictions or choose one region to finish next. Reader v3 completed 279 of 287 qualifying patches at half budget compared with 265 for weight and 274 for area. The increase came from PHerc. 139. A reader trial is still needed.
+
+![Selected checkpoints on three scrolls with controls and public labels](evidence/patch-comparison.png)
+
+## Earlier experiments
+
 [**Try the half-budget viewer**](https://kiranrichdad-lab.github.io/inkbatch/preview.html) · [Missing-block demo](https://kiranrichdad-lab.github.io/inkbatch/) · [Run on your own data](PROGRESSIVE.md) · [Report a reading trial](https://github.com/kiranrichdad-lab/inkbatch/issues/new?template=reading-trial.md)
 
 At half the model calls, which predictions are already fixed? InkBatch schedules overlapping tiles across regions, marks only stable threshold decisions and resumes without repeating inference. It runs on local CPU and writes TIFF maps, probability bounds and a receipt. The browser replays measured runs with no installation.
 
 ![All 82 regions at half and full inference on three scrolls](evidence/early.png)
 
-Across three real scrolls, Reader v3 at cutoff 0.50 gave **89.68% labelled coverage after 33 of 66 calls**. Waiting for all overlaps in the same order gave 80.84%. Simple area ordering reached 90.41% with bounds. No emitted decision reversed in [675 configurations](evidence/early.csv) across three models. Stable decisions can still disagree with public labels. At halfway, the extra pixels did not complete additional 32 × 32 patches with the default order. [See the controls, negative results and timing](PROGRESSIVE.md).
+Across three real scrolls, Reader v3 at cutoff 0.50 gave **89.68% labelled coverage after 33 of 66 calls**. Waiting for all overlaps in the same order gave 80.84%. Simple area ordering reached 90.41% with bounds. No emitted decision reversed in [675 configurations](evidence/early.csv) across three models. Stable decisions can still disagree with public labels. At halfway the default order alone produced no additional complete 32 × 32 patches from the bounds. [See the controls, negative results and timing](PROGRESSIVE.md).
 
 ## When input blocks are missing
 

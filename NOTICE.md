@@ -30,3 +30,7 @@ The MIT licence covers original program logic. The transformed CT plane, binary 
 ## Half-budget viewer and inference
 
 The data attribution and CC BY-NC 4.0 conditions above also apply to the transformed comparison plates in evidence/early.png and docs/preview.html. These show binary model decisions and public validation labels with separate masks for pending and out-of-sample positions. The derived measurements use the same source data. The original code is MIT licensed. Additional models are [Reader v4](https://huggingface.co/domenicor046/reader-v4) and [Argus v3](https://huggingface.co/ruiconte/argus-v3) as exported by [archie-fox](https://huggingface.co/archie-fox/vesuvius-lite-onnx/tree/283173c08d50e5fc6b4161edcec71bc639a38982). We redistribute no model weights. The preview uses the same input conventions across all three exports. No authors or organisations have endorsed the results.
+
+## Patch review
+
+The same data credits and CC BY-NC 4.0 terms apply to the transformed maps in docs/patches.html, docs/focus.html and evidence/patch-comparison.png. They display measured binary model decisions, first stable decision times and public labels at the original coordinates. Figures use nearest-neighbour sampling. No model weights or raw CT files are bundled.
