@@ -1,0 +1,303 @@
+{
+  "runs": [
+    {
+      "memo": {
+        "pherc0814-46527": {
+          "calls": 14,
+          "normalizations": 54,
+          "seconds": 3.3372489169996697,
+          "chunk_loads": 43,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 20,
+          "normalizations": 60,
+          "seconds": 4.993982625001081,
+          "chunk_loads": 69,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 32,
+          "normalizations": 113,
+          "seconds": 9.344330959000217,
+          "chunk_loads": 112,
+          "unequal": 0
+        }
+      },
+      "group": {
+        "pherc0814-46527": {
+          "calls": 16,
+          "normalizations": 16,
+          "seconds": 3.990659582999797,
+          "chunk_loads": 49,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 21,
+          "normalizations": 21,
+          "seconds": 5.5143514160008635,
+          "chunk_loads": 71,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 33,
+          "normalizations": 33,
+          "seconds": 8.546834166001645,
+          "chunk_loads": 114,
+          "unequal": 0
+        }
+      },
+      "batch": {
+        "pherc0814-46527": {
+          "calls": 14,
+          "normalizations": 14,
+          "seconds": 3.58054233400253,
+          "chunk_loads": 43,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 20,
+          "normalizations": 20,
+          "seconds": 5.295169166998676,
+          "chunk_loads": 69,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 32,
+          "normalizations": 32,
+          "seconds": 8.373738916001457,
+          "chunk_loads": 112,
+          "unequal": 0
+        }
+      }
+    },
+    {
+      "group": {
+        "pherc0814-46527": {
+          "calls": 16,
+          "normalizations": 16,
+          "seconds": 4.021545499999775,
+          "chunk_loads": 49,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 21,
+          "normalizations": 21,
+          "seconds": 5.438025583000126,
+          "chunk_loads": 71,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 33,
+          "normalizations": 33,
+          "seconds": 8.669787459002691,
+          "chunk_loads": 114,
+          "unequal": 0
+        }
+      },
+      "batch": {
+        "pherc0814-46527": {
+          "calls": 14,
+          "normalizations": 14,
+          "seconds": 3.841618957998435,
+          "chunk_loads": 43,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 20,
+          "normalizations": 20,
+          "seconds": 5.213538374999189,
+          "chunk_loads": 69,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 32,
+          "normalizations": 32,
+          "seconds": 8.712404582998715,
+          "chunk_loads": 112,
+          "unequal": 0
+        }
+      },
+      "memo": {
+        "pherc0814-46527": {
+          "calls": 14,
+          "normalizations": 54,
+          "seconds": 3.9404116670011717,
+          "chunk_loads": 43,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 20,
+          "normalizations": 60,
+          "seconds": 5.840799458001129,
+          "chunk_loads": 69,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 32,
+          "normalizations": 113,
+          "seconds": 10.20795983300195,
+          "chunk_loads": 112,
+          "unequal": 0
+        }
+      }
+    },
+    {
+      "batch": {
+        "pherc0814-46527": {
+          "calls": 14,
+          "normalizations": 14,
+          "seconds": 4.09394862499903,
+          "chunk_loads": 43,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 20,
+          "normalizations": 20,
+          "seconds": 6.7538407079991885,
+          "chunk_loads": 69,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 32,
+          "normalizations": 32,
+          "seconds": 10.292096249999304,
+          "chunk_loads": 112,
+          "unequal": 0
+        }
+      },
+      "memo": {
+        "pherc0814-46527": {
+          "calls": 14,
+          "normalizations": 54,
+          "seconds": 4.551716416001,
+          "chunk_loads": 43,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 20,
+          "normalizations": 60,
+          "seconds": 5.921908166001231,
+          "chunk_loads": 69,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 32,
+          "normalizations": 113,
+          "seconds": 9.476414374999877,
+          "chunk_loads": 112,
+          "unequal": 0
+        }
+      },
+      "group": {
+        "pherc0814-46527": {
+          "calls": 16,
+          "normalizations": 16,
+          "seconds": 4.649486999998771,
+          "chunk_loads": 49,
+          "unequal": 0
+        },
+        "pherc0139-w016": {
+          "calls": 21,
+          "normalizations": 21,
+          "seconds": 6.019704708000063,
+          "chunk_loads": 71,
+          "unequal": 0
+        },
+        "pherc1667-w029": {
+          "calls": 33,
+          "normalizations": 33,
+          "seconds": 9.557857290998072,
+          "chunk_loads": 114,
+          "unequal": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "memo": {
+      "calls": [
+        66,
+        66,
+        66
+      ],
+      "normalizations": [
+        227,
+        227,
+        227
+      ],
+      "seconds": [
+        17.675562501000968,
+        19.98917095800425,
+        19.950038957002107
+      ],
+      "chunk_loads": [
+        224,
+        224,
+        224
+      ],
+      "unequal": [
+        0,
+        0,
+        0
+      ],
+      "median_s": 19.950038957002107
+    },
+    "group": {
+      "calls": [
+        70,
+        70,
+        70
+      ],
+      "normalizations": [
+        70,
+        70,
+        70
+      ],
+      "seconds": [
+        18.051845165002305,
+        18.129358542002592,
+        20.227048998996906
+      ],
+      "chunk_loads": [
+        234,
+        234,
+        234
+      ],
+      "unequal": [
+        0,
+        0,
+        0
+      ],
+      "median_s": 18.129358542002592
+    },
+    "batch": {
+      "calls": [
+        66,
+        66,
+        66
+      ],
+      "normalizations": [
+        66,
+        66,
+        66
+      ],
+      "seconds": [
+        17.249450417002663,
+        17.76756191599634,
+        21.139885582997522
+      ],
+      "chunk_loads": [
+        224,
+        224,
+        224
+      ],
+      "unequal": [
+        0,
+        0,
+        0
+      ],
+      "median_s": 17.76756191599634
+    }
+  }
+}

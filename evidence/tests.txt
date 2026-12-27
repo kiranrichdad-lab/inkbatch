@@ -1,0 +1,18 @@
+test_edit_and_evict (test_core.Regression.test_edit_and_evict) ... ok
+test_input_validation (test_core.Regression.test_input_validation) ... ok
+test_no_enclosing_rectangle (test_core.Regression.test_no_enclosing_rectangle) ... ok
+test_random_rectangle_equivalence (test_core.Regression.test_random_rectangle_equivalence) ... ok
+test_zarr_boundary (test_core.Regression.test_zarr_boundary) ... ok
+test_all_positions_vs_brute_force (test_refresh.TestRefresh.test_all_positions_vs_brute_force) ... ok
+test_atomic_replacement_and_failed_pass (test_refresh.TestRefresh.test_atomic_replacement_and_failed_pass) ... ok
+test_bounds_for_every_single_gap (test_refresh.TestRefresh.test_bounds_for_every_single_gap) ... ok
+test_metadata_change_during_inference (test_refresh.TestRefresh.test_metadata_change_during_inference) ... ok
+test_no_evidence_does_not_mean_negative (test_refresh.TestRefresh.test_no_evidence_does_not_mean_negative) ... ok
+test_outside_direct_footprint (test_refresh.TestRefresh.test_outside_direct_footprint) ... ok
+test_strict_mode_and_cap (test_refresh.TestRefresh.test_strict_mode_and_cap) ... ok
+test_threshold_ties (test_refresh.TestRefresh.test_threshold_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.190s
+
+OK

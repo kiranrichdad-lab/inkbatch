@@ -1,0 +1,20 @@
+{
+  "pherc0814-46527": {
+    "calls": 16,
+    "groups": 1,
+    "area": 327680,
+    "unequal": 0
+  },
+  "pherc0139-w016": {
+    "calls": 21,
+    "groups": 2,
+    "area": 442368,
+    "unequal": 0
+  },
+  "pherc1667-w029": {
+    "calls": 33,
+    "groups": 2,
+    "area": 753664,
+    "unequal": 0
+  }
+}

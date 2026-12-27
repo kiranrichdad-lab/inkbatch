@@ -1,0 +1,47 @@
+{
+  "pherc0814-46527": {
+    "extra_across_trials": {
+      "tp": 130180,
+      "fp": 29164,
+      "tn": 186874,
+      "fn": 7925
+    },
+    "extra_distinct_once_or_more": {
+      "tp": 20392,
+      "fp": 2789,
+      "tn": 31877,
+      "fn": 1294
+    },
+    "checked_trials": 17
+  },
+  "pherc0139-w016": {
+    "extra_across_trials": {
+      "tp": 16764,
+      "fp": 6653,
+      "tn": 137211,
+      "fn": 15735
+    },
+    "extra_distinct_once_or_more": {
+      "tp": 5685,
+      "fp": 2392,
+      "tn": 46553,
+      "fn": 6938
+    },
+    "checked_trials": 23
+  },
+  "pherc1667-w029": {
+    "extra_across_trials": {
+      "tp": 98672,
+      "fp": 36495,
+      "tn": 355003,
+      "fn": 19758
+    },
+    "extra_distinct_once_or_more": {
+      "tp": 25752,
+      "fp": 13002,
+      "tn": 111727,
+      "fn": 8100
+    },
+    "checked_trials": 42
+  }
+}

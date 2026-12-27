@@ -1,0 +1,35 @@
+{
+  "pherc0814-46527": {
+    "withheld_yx": [
+      1792,
+      384
+    ],
+    "cold": 14,
+    "revisit": 0,
+    "restored_calls": 4,
+    "restored_unequal": 0,
+    "changed_pixels": 122880
+  },
+  "pherc0139-w016": {
+    "withheld_yx": [
+      5120,
+      2048
+    ],
+    "cold": 20,
+    "revisit": 0,
+    "restored_calls": 4,
+    "restored_unequal": 0,
+    "changed_pixels": 81919
+  },
+  "pherc1667-w029": {
+    "withheld_yx": [
+      4480,
+      5120
+    ],
+    "cold": 32,
+    "revisit": 0,
+    "restored_calls": 2,
+    "restored_unequal": 0,
+    "changed_pixels": 81919
+  }
+}
