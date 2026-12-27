@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from .core import _integer
+from .patch import PatchQueue
 from .refresh import Bounds, Refresh
 from .source import Surface
 
@@ -19,7 +20,7 @@ def _schedule(session, order):
     if order == "raster":
         return tuple(visits)
     if order not in ("weight", "area"):
-        raise ValueError("order must be weight, area or raster")
+        raise ValueError("order must be weight, area, raster or patch")
     by_box = [[] for _ in boxes]
     totals = dict.fromkeys(visits, 0.0)
     for (j, i), ids in visits.items():
@@ -68,7 +69,16 @@ class Progressive:
         self._session = Refresh(
             source, predict, regions, tile=tile, stride=stride, max_tiles=max_tiles
         )
-        self.order = _schedule(self._session, order)
+        self._queue = None
+        if order == "patch":
+            self._queue = PatchQueue(
+                self._session._boxes, self._session._visits, self._session._engine.tile
+            )
+            self.order = tuple(sorted(self._session._visits, key=self._queue.rank))
+        else:
+            self.order = _schedule(self._session, order)
+        self._focus = set()
+        self._base = {p: i for i, p in enumerate(self.order)}
         self._versions = self._session._scan()
         self._missing = tuple(k for k, v in self._versions.items() if v is None)
         self._pred = {}
@@ -82,6 +92,36 @@ class Progressive:
                 "surface changed, discard previews and reopen the session"
             )
 
+    def prioritize(self, region):
+        """Finish a selected ROI first. Return a sufficient *additional* call count.
+
+        Selecting another ROI replaces the focus. None restores normal priority.
+        Any existing tile is reused. Only the uncomputed suffix may change.
+        """
+        if self._failed:
+            raise RuntimeError("discard interrupted session")
+        if region is not None and not 0 <= _integer(region) < len(self._session._boxes):
+            raise ValueError("unknown region index")
+        self._focus = {
+            p
+            for p, ids in self._session._visits.items()
+            if region in ids and p not in self._pred
+        }
+        self._rerank()
+        return len(self._focus)
+
+    def _rerank(self):
+        n = len(self._pred)
+
+        def rank(pos):
+            # Base rank is fixed for static policies, recomputed for patch.
+            other = (
+                self._queue.rank(pos) if self._queue is not None else self._base[pos]
+            )
+            return (pos not in self._focus, other)
+
+        self.order = self.order[:n] + tuple(sorted(self.order[n:], key=rank))
+
     def advance(self, calls):
         """Evaluate up to this cumulative call count, then return fresh bounds."""
         calls = _integer(calls)
@@ -93,8 +133,13 @@ class Progressive:
         s = self._session
         engine = s._engine
         self._verify()
-        for pos in self.order[len(self._pred) : calls]:
+        while len(self._pred) < calls:
+            pos = self.order[len(self._pred)]
             self._pred[pos] = engine._tile(s._src, *pos)
+            self._focus.discard(pos)
+            if self._queue is not None:
+                self._queue.observe(pos, self._pred[pos])
+                self._rerank()
         self._verify()
 
         def endpoint(value):
@@ -128,7 +173,12 @@ def main():
     p.add_argument(
         "--pin-fill", action="store_true", help="only for known Zarr sparse zero fill"
     )
-    p.add_argument("--order", choices=["weight", "area", "raster"], default="weight")
+    p.add_argument(
+        "--order", choices=["weight", "area", "raster", "patch"], default="weight"
+    )
+    p.add_argument(
+        "--focus", type=int, help="zero-based requested region to complete first"
+    )
     p.add_argument("--calls", type=int, help="preview budget, default half rounded up")
     p.add_argument(
         "--finish",
@@ -155,14 +205,19 @@ def main():
         order=args.order,
     )
     total = len(run.order)
-    n = (total + 1) // 2 if args.calls is None else args.calls
+    if args.focus is not None and not 0 <= args.focus < len(boxes):
+        p.error("--focus must be a zero-based region index")
+    default_budget = (
+        run.prioritize(args.focus) if args.focus is not None else (total + 1) // 2
+    )
+    n = default_budget if args.calls is None else args.calls
     if not 1 <= n <= total:
         p.error(f"calls must be in [1,{total}]")
     args.out.mkdir(parents=True, exist_ok=False)
     record = dict(
         model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
         order=args.order,
-        schedule=run.order,
+        focus=args.focus,
         regions=boxes,
         shape=src.shape,
         pin_fill=args.pin_fill,
@@ -183,7 +238,13 @@ def main():
             np.savez_compressed(target / (name + ".npz"), lower=lo, upper=hi)
             pending += int((decision == 127).sum())
         stats = dict(
-            cumulative_calls=count, total=total, pending=pending, missing=result.missing
+            cumulative_calls=count,
+            total=total,
+            pending=pending,
+            missing=result.missing,
+            schedule=run.order,
+            executed=run.order[:count],
+            tentative=run.order[count:],
         )
         (target / "receipt.json").write_text(
             json.dumps({**record, **stats}, indent=2) + "\n"
