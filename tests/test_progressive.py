@@ -49,7 +49,7 @@ class TestProgressive(unittest.TestCase):
 
     def test_all_prefixes_and_orders(self):
         final = Engine(self.predict, tile=8, stride=6).run(self.src, self.boxes)
-        for order in ("raster", "area", "weight"):
+        for order in ("raster", "area", "weight", "patch"):
             run = self.session(order=order)
             self.calls = 0
             self.assertEqual(len(set(run.order)), 6)
@@ -134,3 +134,76 @@ class TestProgressive(unittest.TestCase):
         )
         self.assertTrue(np.all(run.advance(0).decisions()[0] == 127))
         self.assertTrue(np.all(run.advance(1).decisions()[0] == 255))
+
+    def test_incremental_matches_one_pass(self):
+        a, b = self.session(order="patch"), self.session(order="patch")
+        for i in range(1, 7):
+            processed = a.order[: i - 1]
+            result = a.advance(i)
+            self.assertEqual(a.order[: i - 1], processed)
+        full = b.advance(6)
+        self.assertEqual(a.order, b.order)
+        for x, y in zip(result.lower, full.lower, strict=True):
+            np.testing.assert_array_equal(x, y)
+
+    def test_focus_and_clear(self):
+        for mode in ("patch", "weight", "area", "raster"):
+            run = self.session(order=mode)
+            run.advance(1)
+            old = run.order
+            n = run.prioritize(2)
+            self.assertEqual(run.order[0], old[0])
+            self.assertEqual(
+                n, len({t for t in old[1:] if 2 in run._session._visits[t]})
+            )
+            self.assertEqual(run.prioritize(None), 0)
+            self.assertEqual(run.order, old)
+            run.prioritize(1)
+            self.assertEqual(run.prioritize(2), n)
+            frame = run.advance(1 + n)
+            np.testing.assert_array_equal(frame.lower[2], frame.upper[2])
+            self.assertEqual(run.prioritize(2), 0)
+            final = run.advance(6)
+            self.assertEqual(final.model_calls, 6)
+            np.testing.assert_array_equal(frame.lower[2], final.lower[2])
+            for invalid in (-1, True, 4, 1.0):
+                with self.assertRaises(ValueError):
+                    run.prioritize(invalid)
+
+    def test_patch_hints_choose_only_between_ties(self):
+        from inkbatch.patch import PatchQueue
+
+        # One completed patch contains a mark on the right. Of two equal-area
+        # neighbours the right-hand one gets the next call.
+        boxes = [(0, 64, 0, 128)]
+        queue = PatchQueue(boxes, {(0, i): [0] for i in [0, 32, 64, 96]}, 64)
+        self.assertLess(queue.rank((0, 0)), queue.rank((0, 64)))
+        scores = np.zeros((64, 64), "f")
+        scores[0:32, 32:] = 0.5
+        queue.observe((0, 32), scores)
+        self.assertLess(queue.rank((0, 64)), queue.rank((0, 0)))
+        self.assertLess(queue.rank((0, 0)), queue.rank((0, 96)))
+        queue.observe((0, 32), scores)
+        self.assertEqual(queue.hints[0].sum(), 1024)
+
+    def test_patch_hints_against_pixel_loop(self):
+        from inkbatch.core import plan
+        from inkbatch.patch import PatchQueue
+
+        boxes, visits = plan(
+            (175, 201), [(3, 156, 30, 201), (0, 172, 0, 131), (12, 25, 4, 6)], 69, 46
+        )
+        queue = PatchQueue(boxes, visits, 69)
+        expected = [np.zeros_like(a) for a in queue.hints]
+        rng = np.random.default_rng(331)
+        for (j, i), ids in visits.items():
+            tile = rng.random((69, 69), dtype="f")
+            queue.observe((j, i), tile)
+            for k in ids:
+                y, b, x, r = boxes[k]
+                counts = np.zeros_like(expected[k])
+                for a, c in zip(*np.where(tile >= 0.5), strict=True):
+                    if y <= j + a < b and x <= i + c < r:
+                        counts[(j + a - y) // 32, (i + c - x) // 32] += 1
+                np.maximum(expected[k], counts, out=expected[k])
+                np.testing.assert_array_equal(expected[k], queue.hints[k])
