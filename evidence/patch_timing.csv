@@ -1,0 +1,10 @@
+model,surface,preview,all_calls,preview_s,finish_s
+reader-v3,pherc0814-46527,7,14,1.4997,2.9585
+reader-v3,pherc0139-w016,10,20,2.1817,4.3547
+reader-v3,pherc1667-w029,16,32,3.4575,7.0668
+reader-v4,pherc0814-46527,7,14,1.5803,3.2227
+reader-v4,pherc0139-w016,10,20,2.4032,4.9494
+reader-v4,pherc1667-w029,16,32,3.8378,8.0333
+argus-v3,pherc0814-46527,7,14,1.6005,3.2448
+argus-v3,pherc0139-w016,10,20,2.7852,5.3267
+argus-v3,pherc1667-w029,16,32,3.9219,7.9004

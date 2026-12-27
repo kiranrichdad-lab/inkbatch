@@ -1,0 +1,68 @@
+[
+  {
+    "surface": "pherc0814-46527",
+    "mode": "half",
+    "preview_calls": 7,
+    "total": 14,
+    "preview_pixels": 278528,
+    "changed_at_finish": 0,
+    "final_scores": 278528,
+    "score_mismatches": 0
+  },
+  {
+    "surface": "pherc0814-46527",
+    "mode": "focus",
+    "preview_calls": 3,
+    "total": 14,
+    "preview_pixels": 278528,
+    "changed_at_finish": 0,
+    "final_scores": 278528,
+    "score_mismatches": 0,
+    "selected_region": 0,
+    "additional_calls": 1
+  },
+  {
+    "surface": "pherc0139-w016",
+    "mode": "half",
+    "preview_calls": 10,
+    "total": 20,
+    "preview_pixels": 376832,
+    "changed_at_finish": 0,
+    "final_scores": 376832,
+    "score_mismatches": 0
+  },
+  {
+    "surface": "pherc0139-w016",
+    "mode": "focus",
+    "preview_calls": 5,
+    "total": 20,
+    "preview_pixels": 376832,
+    "changed_at_finish": 0,
+    "final_scores": 376832,
+    "score_mismatches": 0,
+    "selected_region": 0,
+    "additional_calls": 1
+  },
+  {
+    "surface": "pherc1667-w029",
+    "mode": "half",
+    "preview_calls": 16,
+    "total": 32,
+    "preview_pixels": 688128,
+    "changed_at_finish": 0,
+    "final_scores": 688128,
+    "score_mismatches": 0
+  },
+  {
+    "surface": "pherc1667-w029",
+    "mode": "focus",
+    "preview_calls": 8,
+    "total": 32,
+    "preview_pixels": 688128,
+    "changed_at_finish": 0,
+    "final_scores": 688128,
+    "score_mismatches": 0,
+    "selected_region": 0,
+    "additional_calls": 3
+  }
+]
