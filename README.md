@@ -1,4 +1,14 @@
-# InkBatch 0.3 | Ink decisions with incomplete surface data
+# InkBatch | Review scroll regions while inference runs
+
+[**Try the half-budget viewer**](https://kiranrichdad-lab.github.io/inkbatch/preview.html) · [Missing-block demo](https://kiranrichdad-lab.github.io/inkbatch/) · [Run on your own data](PROGRESSIVE.md) · [Report a reading trial](https://github.com/kiranrichdad-lab/inkbatch/issues/new?template=reading-trial.md)
+
+At half the model calls, which predictions are already fixed? InkBatch schedules overlapping tiles across regions, marks only stable threshold decisions and resumes without repeating inference. It runs on local CPU and writes TIFF maps, probability bounds and a receipt. The browser replays measured runs with no installation.
+
+![All 82 regions at half and full inference on three scrolls](evidence/early.png)
+
+Across three real scrolls, Reader v3 at cutoff 0.50 gave **89.68% labelled coverage after 33 of 66 calls**. Waiting for all overlaps in the same order gave 80.84%. Simple area ordering reached 90.41% with bounds. No emitted decision reversed in [675 configurations](evidence/early.csv) across three models. Stable decisions can still disagree with public labels. At halfway, the extra pixels did not complete additional 32 × 32 patches with the default order. [See the controls, negative results and timing](PROGRESSIVE.md).
+
+## When input blocks are missing
 
 Replacing an absent scan block with zeros can change the model's decision on nearby papyrus. Hiding every output touched by that input also hides decisions that cannot change. InkBatch skips incomplete tiles and uses the remaining predictions to show where a threshold decision is stable. It marks the rest undecided. It does not recover missing CT or establish the presence of writing.
 

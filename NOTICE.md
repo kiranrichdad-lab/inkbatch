@@ -26,3 +26,7 @@ This project was developed and tested with AI coding assistance. It is independe
 ## Interactive replay and print plate
 
 The MIT licence covers original program logic. The transformed CT plane, binary label views, decision maps and comparison graphics in docs/index.html and evidence/replay.png are credited to the sources above and presented under CC BY-NC 4.0 subject to the original terms. Changes include depth pooling, using a single central plane, per-surface display contrast, single-block outage experiments and colour-coded decisions. No raw 3D volumes or model weights are embedded. See [the replay documentation](DEMO.md) for encoding and interpretation.
+
+## Half-budget viewer and inference
+
+The data attribution and CC BY-NC 4.0 conditions above also apply to the transformed comparison plates in evidence/early.png and docs/preview.html. These show binary model decisions and public validation labels with separate masks for pending and out-of-sample positions. The derived measurements use the same source data. The original code is MIT licensed. Additional models are [Reader v4](https://huggingface.co/domenicor046/reader-v4) and [Argus v3](https://huggingface.co/ruiconte/argus-v3) as exported by [archie-fox](https://huggingface.co/archie-fox/vesuvius-lite-onnx/tree/283173c08d50e5fc6b4161edcec71bc639a38982). We redistribute no model weights. The preview uses the same input conventions across all three exports. No authors or organisations have endorsed the results.
