@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>InkBatch · Papyrus scan lab</title>
+<meta name="description" content="Test missing scan blocks on three Herculaneum papyri. Explore which model decisions survive restoration.">
+<style>/*CSS*/</style></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.1"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+</defs></svg>
+<header><div class="wrap head">
+<div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path d="M2 25 20 35 38 25v5L20 40 2 30Z" fill="#0c493f"/><path d="m2 17 18 10 18-10v5L20 32 2 22Z" fill="#208e72"/><path d="M2 12 20 2l18 10-18 10Z" fill="#0c6656"/><path d="m13 12 7-4 7 4-7 4Z" fill="#faf9f4"/></svg>InkBatch</div>
+<div class="sub">Vesuvius Challenge</div>
+<nav><button id="methods"><svg><use href="#info"/></svg>How it works</button>
+<button id="results">All results <span>↘</span></button>
+<button id="download" class="outline" aria-label="Export CSV"><svg><use href="#down"/></svg><span>Export CSV</span></button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Can we trust this <em>ink prediction?</em></h1>
+<p>Remove a block of papyrus scan data. See which decisions survive its return.</p></div>
+<div class="picker" role="group" aria-label="Choose a papyrus">
+<button data-id="0" aria-pressed="true">PHerc. 814</button>
+<button data-id="1" aria-pressed="false">PHerc. 139</button>
+<button data-id="2" aria-pressed="false">PHerc. 1667</button></div>
+</section>
+<div id="error" hidden role="alert"></div>
+<noscript>Enable JavaScript in a modern browser to open the offline experiment.</noscript>
+<section id="workbench" aria-label="Experiment" aria-busy="true">
+<div class="bar">
+<div class="stepper">
+<button id="prev" aria-label="Previous block"><svg class="left"><use href="#arr"/></svg></button>
+<div class="choice"><span id="number">Block</span><svg><use href="#arr"/></svg><select id="block" aria-label="Choose a block"></select></div>
+<button id="next" aria-label="Next block"><svg><use href="#arr"/></svg></button>
+</div>
+<div class="threshold"><span class="tiny">Cutoff</span><div id="cutoffs" role="group" aria-label="Ink threshold"></div></div>
+<div class="actions"><button id="reset" title="Reset to opening example">Reset</button><button id="restore" class="primary"><svg><use href="#turn"/></svg><span>Restore block</span></button></div>
+</div>
+<div class="panels">
+<article id="first">
+<div class="caption"><h2 id="input-title">CT scan</h2><button id="labels" class="mode" aria-pressed="false">Show labels</button></div>
+<div class="view"><canvas id="ct" width="384" height="384" aria-label="CT scan. Click an available square to remove it." role="img"></canvas><div id="grid"></div><div id="missing"></div><i></i></div>
+<p id="ct-hint">Choose a square to remove it.</p>
+</article>
+<article>
+<div class="caption"><h2>Zero fill</h2><label class="check"><input type="checkbox" id="changes" checked>Show changes</label></div>
+<div class="view"><canvas id="zero" width="384" height="384" role="img" aria-label="Zero-filled prediction with changes highlighted"></canvas><i></i></div>
+<p id="zero-hint">Orange marks decisions that flip after restoration.</p>
+</article>
+<article>
+<div class="caption"><h2 id="ink-title">InkBatch</h2><button id="mask" class="mode" aria-pressed="false">Compare mask</button></div>
+<div class="view"><canvas id="bounds" width="384" height="384" aria-label="Threshold decisions with uncertain pixels withheld" role="img"></canvas><i></i></div>
+<p id="ink-hint">Stripes mark the decisions that must wait.</p>
+</article>
+</div>
+<div class="key">
+<span><b class="dark"></b>Below cutoff</span><span><b class="ivory"></b>At or above</span>
+<span id="key-change"><b class="orange"></b>Changed</span><span id="key-extra"><b class="mint"></b>Extra positive</span>
+<span><b class="unknown"></b>Undecided</span><span id="key-empty"><b class="empty"></b>Outside sample</span>
+</div>
+<div class="probe" aria-label="Pixel inspector"><svg><use href="#focus"/></svg><span id="probe">Loading recorded predictions…</span></div>
+</section>
+<section id="readout" aria-live="polite">
+<div class="line"><h2 id="trial-title">Trial results</h2><span id="scope"></span></div>
+<div class="metrics">
+<div class="bars"><div>Labelled decisions kept</div><div class="track"><span>Mask</span><s><i id="maskbar"></i></s><strong id="maskpct"></strong></div><div class="track"><span>InkBatch</span><s><i id="boundbar"></i></s><strong id="boundpct"></strong></div></div>
+<div><span>Extra decisions kept</span><strong id="extra"></strong><small id="extra-caption"></small></div>
+<div><span>Neighbouring flips</span><strong id="flips"></strong><small>With zero fill, outside the gap</small></div>
+<div><span>Retained flips</span><strong id="unsafe"></strong><small>With InkBatch, all outputs</small></div>
+</div>
+<p id="note"></p>
+</section>
+<section class="study" id="study" tabindex="-1">
+<div class="line"><h2>All 82 trials</h2><span>Fixed cutoff 0.50 · Reader v3 INT8</span></div>
+<p>Zero fill changed a neighbouring labelled decision in 79 trials. InkBatch kept 4.54 percentage points more decisions than hiding all exposed pixels. None of the decisions it kept flipped when the block returned.</p>
+<div class="table"><table><thead><tr><th>Scroll</th><th>Trials</th><th>Mask kept</th><th>InkBatch kept</th><th>Extra decisions</th><th>Retained flips</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="foot">22,894,051 labelled evaluations repeat 721,550 locations. Of 70,012 distinct extra positive predictions retained at least once, 51,829 matched ink labels and 18,183 matched background. Stability does not prove ink or reveal new text.</p>
+<details><summary>Reproduce this trial or report an issue</summary><p id="report"></p>
+<p>Export the current results as CSV. If you share feedback, include the trial settings, which decision you reviewed and what changed in your normal reading workflow. This page sends no data.</p></details>
+</section>
+<footer><span>InkBatch 0.3 · Independent research demo · Offline replay</span><button id="sources">Method &amp; credits ↗</button></footer>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+<div class="line"><h2 id="guide-title">How to read the experiment</h2><button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+<p>Choose a real Herculaneum surface and remove a 128 × 128 block. Each panel shows the same 384 × 384 area. The recorded experiment runs on every sampled block of that surface, including those outside the view.</p>
+<ol>
+<li><strong>CT scan.</strong> The centre pooled plane is displayed in amber, clipped at the 1st and 99th percentiles of sampled values on that surface. The model sees 17 planes. Switch to public labels for a comparison. Grey label areas are unlabelled.</li>
+<li><strong>Zero fill.</strong> Replacing missing input with zeros can change neighbouring predictions. Orange marks flips measured against the restored score at the selected cutoff. Turn it off to see only the decisions.</li>
+<li><strong>InkBatch.</strong> Skip every incomplete model tile. Set unknown tile probabilities first to zero, then to one. Blend with the same nonnegative weights. If both endpoints give the same decision, keep it. Otherwise wait. This requires a fixed tile-local model.</li>
+<li><strong>Compare mask.</strong> The conservative mask hides every exposed pixel. Mint indicates positive decisions kept beyond masking. Extra negative decisions are dark. Inspect the same location on each panel by hovering, tapping or using the arrow keys on a scan square.</li>
+<li><strong>Restore.</strong> Return the removed file and check the change. PHerc. 814 has five pre-existing absent context files. Those stay unknown for InkBatch and zero-filled in the reference even after restoration.</li>
+</ol>
+<h3>Scope and sources</h3>
+<p>These are real public scans with deliberately simulated outages. The browser recomputes decisions from recorded model outputs at five exact cutoffs. It does not run an AI model. This is one checkpoint on three surfaces. Public labels could overlap model training data. Interpret all predictions as model outputs, never as confirmed writing.</p>
+<p>PHerc. 814 / 46527 · PHerc. 139 / w016 · PHerc. 1667 / w029. CT scans by Giorgio Angelotti and colleagues, Vesuvius Challenge, with depth pooling and display contrast. Derived scan and label views under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> subject to source terms. MIT demo code. AI-assisted implementation.</p>
+<p><a href="https://scrollprize.org/data" target="_blank" rel="noreferrer">Scan collection</a> · <a href="https://huggingface.co/buckets/scrollprize/datasets/tree/ink_9um" target="_blank" rel="noreferrer">9 µm labels</a> · <a href="https://huggingface.co/archie-fox/vesuvius-lite-onnx" target="_blank" rel="noreferrer">Reader v3 export</a> · <a href="https://github.com/archie-fox/vesuvius-lite" target="_blank" rel="noreferrer">Vesuvius Lite</a></p>
+</dialog>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>/*CORE*/</script>
+<script>/*APP*/</script>
+</body></html>
