@@ -1,0 +1,4 @@
+pherc0814-46527 17 outages, all five cutoffs and reference OK
+pherc0139-w016 23 outages, all five cutoffs and reference OK
+pherc1667-w029 42 outages, all five cutoffs and reference OK
+PASS 410 outage/cutoff combinations, 15 restored checks, 211517440 repeated output comparisons.
