@@ -1,0 +1,68 @@
+{
+  "missing_project_exit": 2,
+  "projects": [
+    {
+      "run": "argus-v3-pherc0139-w016",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "argus-v3-pherc0814-46527",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "argus-v3-pherc1667-w029",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "reader-v3-pherc0139-w016",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "reader-v3-pherc0814-46527",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "reader-v3-pherc1667-w029",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "reader-v4-pherc0139-w016",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "reader-v4-pherc0814-46527",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    },
+    {
+      "run": "reader-v4-pherc1667-w029",
+      "loaded": true,
+      "running_4s": true,
+      "opengl_unavailable": true,
+      "ok": true
+    }
+  ]
+}

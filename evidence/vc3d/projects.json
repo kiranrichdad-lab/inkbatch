@@ -1,0 +1,47 @@
+[
+  {
+    "surface": "pherc0139-w016",
+    "loaded_after_move": true,
+    "volumes": [
+      "01-Preview",
+      "02-Auto",
+      "03-Focus",
+      "04-Complete",
+      "05-Labels",
+      "06-Disagreement",
+      "CT-pherc0139-w016"
+    ],
+    "startup_seconds": 4,
+    "display_verified": false
+  },
+  {
+    "surface": "pherc0814-46527",
+    "loaded_after_move": true,
+    "volumes": [
+      "01-Preview",
+      "02-Auto",
+      "03-Focus",
+      "04-Complete",
+      "05-Labels",
+      "06-Disagreement",
+      "CT-pherc0814-46527"
+    ],
+    "startup_seconds": 4,
+    "display_verified": false
+  },
+  {
+    "surface": "pherc1667-w029",
+    "loaded_after_move": true,
+    "volumes": [
+      "01-Preview",
+      "02-Auto",
+      "03-Focus",
+      "04-Complete",
+      "05-Labels",
+      "06-Disagreement",
+      "CT-pherc1667-w029"
+    ],
+    "startup_seconds": 4,
+    "display_verified": false
+  }
+]

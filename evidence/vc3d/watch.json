@@ -1,0 +1,86 @@
+[
+  {
+    "surface": "pherc0139-w016",
+    "model": "reader-v3",
+    "regions": 23,
+    "volume_id": "CT-pherc0139-w016",
+    "selection": "watched-bbox",
+    "focus": 0,
+    "native_box": [
+      0,
+      0,
+      0,
+      127,
+      127,
+      16
+    ],
+    "parent_row_col_offset": [
+      4864,
+      1792
+    ],
+    "calls_before": 5,
+    "focus_extra": 1,
+    "calls_total": 20,
+    "preview_pending": 16384,
+    "focus_pending": 0,
+    "output_samples_verified": 25624576,
+    "scores": 376832,
+    "reference_mismatches": 0
+  },
+  {
+    "surface": "pherc0814-46527",
+    "model": "reader-v3",
+    "regions": 17,
+    "volume_id": "CT-pherc0814-46527",
+    "selection": "watched-bbox",
+    "focus": 0,
+    "native_box": [
+      384,
+      0,
+      0,
+      511,
+      127,
+      16
+    ],
+    "parent_row_col_offset": [
+      1536,
+      256
+    ],
+    "calls_before": 3,
+    "focus_extra": 1,
+    "calls_total": 14,
+    "preview_pending": 5035,
+    "focus_pending": 0,
+    "output_samples_verified": 18939904,
+    "scores": 278528,
+    "reference_mismatches": 0
+  },
+  {
+    "surface": "pherc1667-w029",
+    "model": "reader-v3",
+    "regions": 42,
+    "volume_id": "CT-pherc1667-w029",
+    "selection": "watched-bbox",
+    "focus": 0,
+    "native_box": [
+      3584,
+      0,
+      0,
+      3711,
+      127,
+      16
+    ],
+    "parent_row_col_offset": [
+      3072,
+      3328
+    ],
+    "calls_before": 8,
+    "focus_extra": 3,
+    "calls_total": 32,
+    "preview_pending": 8426,
+    "focus_pending": 0,
+    "output_samples_verified": 46792704,
+    "scores": 688128,
+    "reference_mismatches": 0
+  }
+]
