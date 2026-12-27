@@ -1,0 +1,140 @@
+{
+  "inkbatch": "d6e73ed004ed60d005c49e46aad5651a789ed5db",
+  "surfaces": {
+    "pherc0814-46527": {
+      "available": 38,
+      "missing": [
+        "0/15/7",
+        "0/16/4",
+        "0/16/5",
+        "0/16/6",
+        "0/16/7"
+      ],
+      "raw_samples": 65937152,
+      "tiles": 14,
+      "regions": 17,
+      "models": {
+        "reader-v3": {
+          "half_calls": 7,
+          "total_calls": 14,
+          "valid": 161051,
+          "retained": 142175,
+          "output_pixels": 278528,
+          "half_sha256": "1b0603a517cd6a4353a4bc463e18223cbdddda3394b9e5fd83692d2d4b726753",
+          "final_sha256": "b1364005e4b2b43d4693105036e4c3cfb004ce1c13190288b4af9c719ea2e43f",
+          "unequal_scores": 0,
+          "changed": 0
+        },
+        "reader-v4": {
+          "half_calls": 7,
+          "total_calls": 14,
+          "valid": 161051,
+          "retained": 141931,
+          "output_pixels": 278528,
+          "half_sha256": "7ae6a3fdcdf8cd59e16b2d8a4caeaa395e849635f3764cf05d7251647db51fa0",
+          "final_sha256": "0fb3fd4591609392f7d1c85b9895cb1d99ae6000469ac3e765cf670c2bf6f77c",
+          "unequal_scores": 0,
+          "changed": 0
+        },
+        "argus-v3": {
+          "half_calls": 7,
+          "total_calls": 14,
+          "valid": 161051,
+          "retained": 142752,
+          "output_pixels": 278528,
+          "half_sha256": "e59ed9246173bdf0bf74ffd033591a38b0017f735197ffab87699167552d0d37",
+          "final_sha256": "98c3b96994ab147251b549d1fdb507f239649d8348d909cc64bf1e284ce0e788",
+          "unequal_scores": 0,
+          "changed": 0
+        }
+      },
+      "unknown_input_tiles_skipped": 4
+    },
+    "pherc0139-w016": {
+      "available": 69,
+      "missing": [],
+      "raw_samples": 123224064,
+      "tiles": 20,
+      "regions": 23,
+      "models": {
+        "reader-v3": {
+          "half_calls": 10,
+          "total_calls": 20,
+          "valid": 178146,
+          "retained": 157673,
+          "output_pixels": 376832,
+          "half_sha256": "d41cb87efc717ce9101c475d729220d1d581f3355905dee2a572c36956d04abb",
+          "final_sha256": "a2ea2c8e9e0bf962e02a2892d35b83839579322f2fb27fae97a490023cd3cf0d",
+          "unequal_scores": 0,
+          "changed": 0
+        },
+        "reader-v4": {
+          "half_calls": 10,
+          "total_calls": 20,
+          "valid": 178146,
+          "retained": 156438,
+          "output_pixels": 376832,
+          "half_sha256": "2c9e8c4fcd682d838a96b734aef4c48d5b92d8c2b504a6afee6bba9a4bcc980a",
+          "final_sha256": "66f10a0a2082c28970ac5a9ce339138ad0e6cd6ba3605d2e2cda3f921deea90a",
+          "unequal_scores": 0,
+          "changed": 0
+        },
+        "argus-v3": {
+          "half_calls": 10,
+          "total_calls": 20,
+          "valid": 178146,
+          "retained": 159068,
+          "output_pixels": 376832,
+          "half_sha256": "bc7bad3f9cb20be0e9a5e79637b5eb37367502434294686646a9fab02f4289e1",
+          "final_sha256": "ad75f731467e1912b28856d65ab7b871c0c1ef3501e35ae468ab14ca4595a315",
+          "unequal_scores": 0,
+          "changed": 0
+        }
+      },
+      "unknown_input_tiles_skipped": 0
+    },
+    "pherc1667-w029": {
+      "available": 112,
+      "missing": [],
+      "raw_samples": 200015872,
+      "tiles": 32,
+      "regions": 42,
+      "models": {
+        "reader-v3": {
+          "half_calls": 16,
+          "total_calls": 32,
+          "valid": 382353,
+          "retained": 347230,
+          "output_pixels": 688128,
+          "half_sha256": "aa3eee30b80ad397360b3c3a67acbdae4db79db41350d535b7c5606eb7440f4e",
+          "final_sha256": "cad2453d428f2c29ba48d48948391dea7688631ebd112cfa1f59c7af32aafe76",
+          "unequal_scores": 0,
+          "changed": 0
+        },
+        "reader-v4": {
+          "half_calls": 16,
+          "total_calls": 32,
+          "valid": 382353,
+          "retained": 345457,
+          "output_pixels": 688128,
+          "half_sha256": "44fc4348c9adae5e92ed6a929ecd5dcff220739b719904b4be6ff45068b413e4",
+          "final_sha256": "25eca48faf697ff0d9509a01b81523e5bb6609db78b5569430f6c495135ae0f2",
+          "unequal_scores": 0,
+          "changed": 0
+        },
+        "argus-v3": {
+          "half_calls": 16,
+          "total_calls": 32,
+          "valid": 382353,
+          "retained": 349004,
+          "output_pixels": 688128,
+          "half_sha256": "dcf9ed3310f810cc23f0b5cd739c959f44e9d7d4f5df548ee5900e86bb95b5ff",
+          "final_sha256": "3890474cf7a2547fc07f40032d7cec798fd3deae2cbc3b4680d37ca0ddeb3223",
+          "unequal_scores": 0,
+          "changed": 0
+        }
+      },
+      "unknown_input_tiles_skipped": 0
+    }
+  }
+}
