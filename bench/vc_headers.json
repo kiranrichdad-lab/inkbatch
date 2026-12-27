@@ -1,0 +1,169 @@
+{
+  "headers": {
+    "nlohmann/json.hpp": [
+      "nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp",
+      "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    ],
+    "nlohmann/json_fwd.hpp": [
+      "nlohmann/json/v3.12.0/single_include/nlohmann/json_fwd.hpp",
+      "fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37"
+    ],
+    "opencv2/core/base.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/base.hpp",
+      "fabf426229e7acb4e3eca682d8dbcb11146da8e7691a62a7dd40b32c55b6ebf6"
+    ],
+    "opencv2/core/bufferpool.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/bufferpool.hpp",
+      "65dd904d4f15850ec23ad7531a8f431fd023c98c429adc59e00ae346c8976667"
+    ],
+    "opencv2/core/check.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/check.hpp",
+      "fb7cf749c4695f02cb311b198efa9823eac1f1e98831b776fe8ab5f976bea4d1"
+    ],
+    "opencv2/core/cv_cpu_dispatch.h": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/cv_cpu_dispatch.h",
+      "f499c63f0c14479a8f681b5b9c52e9f770d5dbf803c2378ce9791cc90c4f08fa"
+    ],
+    "opencv2/core/cvdef.h": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/cvdef.h",
+      "68abe35f45279759db0287898a538b3a6fbb71edb68693750cfed278c3a4a681"
+    ],
+    "opencv2/core/cvstd.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/cvstd.hpp",
+      "96a1ddefb0539061389be0704b554e5ab30f20132944485f4c70644ceeb4a0d2"
+    ],
+    "opencv2/core/cvstd_wrapper.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/cvstd_wrapper.hpp",
+      "babed4fc9c3d804502aa053c5add427600600f080984985812d8cce716b35ffa"
+    ],
+    "opencv2/core/fast_math.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/fast_math.hpp",
+      "151bf6365b54bec9836afc3a8bcdba8b600bc5b769d24e7f0147420897a9acf7"
+    ],
+    "opencv2/core/hal/interface.h": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/hal/interface.h",
+      "bd11814cfd2c331eaa93b42d80a0911a4916f6afa99907f332fe8f641098eb43"
+    ],
+    "opencv2/core/mat.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/mat.hpp",
+      "157c25e4590c3903c0a24be331a24931edfbfa9bebd7545cd1907c5141837677"
+    ],
+    "opencv2/core/mat.inl.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/mat.inl.hpp",
+      "6670cb2d634103de1070233b4ca4ccbd486a1dc4ca9e1ce3226e0a81e6934b50"
+    ],
+    "opencv2/core/matx.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/matx.hpp",
+      "086ceebe87ed54c98155bfff778f02305697dc7cd9d10449f2f21a482023872b"
+    ],
+    "opencv2/core/matx.inl.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/matx.inl.hpp",
+      "010153afc595d6e58ba24949c85af8a6a2fc038d52ec054a35ae9eed8a97980d"
+    ],
+    "opencv2/core/neon_utils.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/neon_utils.hpp",
+      "ac4f537960e50684671ca6a4b95c1eb6db5ba05e8d9f42f66b930ac8702ae7f9"
+    ],
+    "opencv2/core/saturate.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/saturate.hpp",
+      "bf418a3f44d575b17c18af968dbe3e2c8bd0663c22f8dcb53c4b0f77b5db14ba"
+    ],
+    "opencv2/core/traits.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/traits.hpp",
+      "6c45b2ee5137464ab4080063e38b68a6c5ac8b415e04aee8cb5c634b5dcc9861"
+    ],
+    "opencv2/core/types.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/types.hpp",
+      "ed45810298941aefeb838d1d8d080bf2f2925b053bd92ef83a913f5251774d4f"
+    ],
+    "opencv2/core/version.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/version.hpp",
+      "939e2d8dffcbfb4f6851d7b0c115e74b015f40fd8ffa6218c5abc9d0d4fc83bf"
+    ],
+    "opencv2/core/vsx_utils.hpp": [
+      "opencv/opencv/4.13.0/modules/core/include/opencv2/core/vsx_utils.hpp",
+      "51c85ce8d989e2b30784a2e512582899ba9ae31f7ec0d6817415620b9b602fe4"
+    ],
+    "vc/core/types/ProjectCreation.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/volume-cartographer/core/include/vc/core/types/ProjectCreation.hpp",
+      "6978349b0c55f0a39ccfe3759045616816285649cdcfee6fed78f241b7ae1274"
+    ],
+    "vc/core/types/ProjectDocument.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/volume-cartographer/core/include/vc/core/types/ProjectDocument.hpp",
+      "0e85a6861fd250617e214b24a12ba561e59bf7ece9aafdbdb47312396abb14f4"
+    ],
+    "vc/core/types/VolumePkg.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/volume-cartographer/core/include/vc/core/types/VolumePkg.hpp",
+      "84080cc46f03e374f1ab064473a3f6dd312be423b5544434dbed4b53f163b45a"
+    ],
+    "vc/core/util/Rect3D.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/volume-cartographer/core/include/vc/core/util/Rect3D.hpp",
+      "c163c1543efa49af839cb047c55019081e15963128f891f66253981bf8cab2e7"
+    ],
+    "vc_object_store/Progress.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/Progress.hpp",
+      "07200af81634beeb96f866ad9c5fec8778d037b336c1e8b7997d2978a32326f4"
+    ],
+    "vc_object_store/Uuid.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/Uuid.hpp",
+      "d84ffa821043a62dd0191daabe802f89cf4c2f738cffa9566578f442393e453a"
+    ],
+    "vc_object_store/objects/Extensions.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/Extensions.hpp",
+      "c7a97e185fe64a3c304d73f3dea3b41fe4f79201ec5e43f9791ce1896bbd990f"
+    ],
+    "vc_object_store/objects/Geometry.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/Geometry.hpp",
+      "f5a5c2f7de2e6f6ca760e3aa91fd14c1749a5f06cf2bd9beb8e04a74a402b23e"
+    ],
+    "vc_object_store/objects/GeometryCoordinates.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/GeometryCoordinates.hpp",
+      "888f373f4c16afd66a12215655019975e78bdc91aaeb8c162d685c10570d1c7f"
+    ],
+    "vc_object_store/objects/GeometryRegion.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/GeometryRegion.hpp",
+      "267f8b5318d697a56f35c0cf043721a08a6b2b5b1a168221d9cb75d0b76e9bf8"
+    ],
+    "vc_object_store/objects/ObjectStore.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/ObjectStore.hpp",
+      "f294613664d987449f64f229c92c18b3dd6167307bfefa258915aa544fec7c14"
+    ],
+    "vc_object_store/objects/SurfaceTileCache.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/SurfaceTileCache.hpp",
+      "fd4ed85dc3506444ff51d5e8a2ce0c090de5eef415779929f2188e7c666831e9"
+    ],
+    "vc_object_store/objects/Transactions.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/Transactions.hpp",
+      "2e1f10f45511002901102b431cb1bbbab4f1199061f254ca6176c8c1f5bed040"
+    ],
+    "vc_object_store/objects/VolumeTransforms.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_object_store/include/vc_object_store/objects/VolumeTransforms.hpp",
+      "75b12932e5f0798592f0d44f406c18b7fb5efdcb62d6d6499c29c2179d79abd4"
+    ],
+    "vc_reader/affine.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_reader/include/vc_reader/affine.hpp",
+      "cad90c34b52f4786a94a26504e9707952f2691ae3dc25e7d2b0fbf7b1299ddfe"
+    ],
+    "vc_reader/catalog.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_reader/include/vc_reader/catalog.hpp",
+      "b80bb4f1299f2327b81ab9cf2e0c89eeae462e7324edd61274f52e5c2da969fa"
+    ],
+    "vc_reader/native/utf8_path.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_reader/src/cpp/utf8_path.hpp",
+      "33dafccd7b7ee61acd2c5bc4ca7a964b6aa06949152930dd1b0f8ada39caba92"
+    ],
+    "vc_reader/registrations.hpp": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_reader/include/vc_reader/registrations.hpp",
+      "83018b09d1bf738a0ea4f54c7c3a3f4f4f23a9f865da77fa41b702a19f4efdd5"
+    ],
+    "vc_reader_c.h": [
+      "ScrollPrize/villa/c8f498097390750cf514c4029281f332ed863a15/vc_reader/include/vc_reader/vc_reader_c.h",
+      "4b142fa9f6ac8490e89153bb864bb24526823ecbb44f67854d125e823579a391"
+    ]
+  },
+  "libraries": {
+    "libopencv_core.413.dylib": "e11c41d505d66706cc65804f59dfac516c2cbae74e6fd4c52f6b621e7a981760",
+    "libvc_core.dylib": "e32c9038ddf5f18b504c7e95914dd0f32024be86935109f59354452b07f4cb18",
+    "libvc_reader_c.dylib": "9f0b5881c4f10fc0be59d3fb5e6b8f481acbe2cff32ec6410f948c2088b761d4"
+  }
+}
