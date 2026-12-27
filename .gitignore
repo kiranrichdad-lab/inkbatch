@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+cache/
+result*/
+*.egg-info/
+dist/
+build/
+.ruff_cache/
+.DS_Store
+
+replay/
+node_modules/
