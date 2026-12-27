@@ -34,3 +34,7 @@ The data attribution and CC BY-NC 4.0 conditions above also apply to the transfo
 ## Patch review
 
 The same data credits and CC BY-NC 4.0 terms apply to the transformed maps in docs/patches.html, docs/focus.html and evidence/patch-comparison.png. They display measured binary model decisions, first stable decision times and public labels at the original coordinates. Figures use nearest-neighbour sampling. No model weights or raw CT files are bundled.
+
+## VC3D Focus projects
+
+The same data attribution and [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) terms apply to the transformed data in the companion research projects and native comparison figure, subject to original terms. The CT samples are depth-pooled and recentered in a local grid with gaps. The requested regions, threshold maps and masked validation data are stored as aligned Zarr volumes. 2D maps are repeated through depth for overlay display. The disagreement overlay compares the completed model to validation pixels only. The official VC3D application and its dependencies are separate software. No release binary, third-party headers, full scans or model weights are distributed in this package.

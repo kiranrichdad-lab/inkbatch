@@ -1,5 +1,7 @@
 # InkBatch | Review scroll regions while inference runs
 
+**[Use a VC3D selection to prioritise a patch](VC3D.md)** · Native project integration for the three pinned samples. The Python companion runs inference.
+
 **[Try Focus Mode in your browser](https://kiranrichdad-lab.github.io/inkbatch/focus.html)** · [Replay every step](https://kiranrichdad-lab.github.io/inkbatch/patches.html) · [Results and reproduction](PATCHES.md)
 
 Select a scroll and a region. Compare two previews at the same call budget before revealing which one prioritised your selection. A tie or a reason to wait would help refine the tool. No installation, sign-in or GPU is needed to compare views.
