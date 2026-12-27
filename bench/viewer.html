@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>InkBatch | Halfway through inference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183733;background:#f6f6f0;font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1280px,93%);margin:auto}header,footer,.controls,.keys,.readout{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid #becdc6}header b{font-size:23px;margin-right:auto;letter-spacing:-1px}
+a{color:#006451;text-underline-offset:4px;font-size:14px}h1{font:normal clamp(34px,4.6vw,59px)/1.1 Georgia,serif;letter-spacing:-1.3px;margin:32px 0 10px}
+p{max-width:90ch;margin:8px 0;color:#405651}.controls{margin:24px 0 16px;gap:14px}label,select{font:600 14px system-ui;color:#183733}
+select{padding:10px 9px;border:1px solid #b1c4bc;background:white;border-radius:7px;margin-left:6px}input{accent-color:#006451;width:18px;height:18px;vertical-align:middle}
+:focus-visible{outline:3px solid #ba5800;outline-offset:2px}.controls label:last-child{margin-left:auto;cursor:pointer}
+.plots,.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}figure{margin:0;min-width:0}
+img{width:100%;height:auto;display:block}figcaption{font-weight:660;font-size:16px;margin:0 0 12px;border-top:2px solid #cad5ce;padding-top:10px}
+figure:nth-child(2) figcaption{color:#016453;border-color:#016453}.keys{padding:17px 0;font-size:13px;gap:10px 20px}.keys span:before{content:"";display:inline-block;width:12px;height:12px;background:var(--c);border:1px solid #0002;vertical-align:-2px;margin-right:7px}
+.readout{background:#153c35;color:white;padding:17px 22px;border-radius:10px;margin-bottom:14px;font-size:13px}.readout strong{display:block;font-size:clamp(21px,2.2vw,29px);font-variant-numeric:tabular-nums;color:#bef2d9}
+aside{border-top:1px solid #becdc6;padding-top:12px;font-size:14px;margin-top:24px}summary{font-weight:700;cursor:pointer}details p{max-width:100ch}
+footer{border-top:1px solid #becdc6;margin-top:25px;padding:19px 0 32px;color:#456259;font-size:13px}
+@media(max-width:890px){.plots,.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:last-child{margin-left:0}header{gap:12px}.controls{gap:9px}.controls label{display:flex;align-items:center;justify-content:space-between;width:100%}.controls label:last-child{justify-content:start}.controls select{width:69%}figcaption{font-size:14px}.keys{gap:7px 13px}}
+</style></head>
+<body>
+<header><b>InkBatch</b><a href="./index.html">Missing blocks</a><a href="https://github.com/kiranrichdad-lab/inkbatch/blob/main/PROGRESSIVE.md">Run locally</a></header>
+<main><h1>Halfway through ink inference</h1>
+<p>Which predictions can you review before the run finishes? Compare two previews using the same tiles, then check the completed model and the public labels.</p>
+<div class="controls">
+<label>Scroll<select id="scroll"><option value="pherc0814-46527">PHerc. 814</option><option value="pherc0139-w016">PHerc. 139</option><option value="pherc1667-w029">PHerc. 1667</option></select></label>
+<label>Model<select id="model"><option value="reader-v3">Reader v3</option><option value="reader-v4">Reader v4</option><option value="argus-v3">Argus v3</option></select></label>
+<label>Tile order<select id="order"><option value="weight">Blend weight</option><option value="area">Overlap area</option><option value="raster">Row by row</option></select></label>
+<label><input id="extra" type="checkbox" checked> Highlight extra positives</label>
+</div>
+<div class="plots">
+<figure><figcaption>Wait for every overlap</figcaption><img id="mask" alt="Only pixels with all tile predictions available"></figure>
+<figure><figcaption>InkBatch preview</figcaption><img id="early" alt="Stable decisions after half of the model calls"></figure>
+<figure><figcaption>Completed model</figcaption><img id="final" alt="Decisions using every model tile"></figure>
+<figure><figcaption>Public ink labels</figcaption><img id="labels" alt="Reference ink within the public validation mask"></figure>
+</div>
+<div class="keys"><span style="--c:#132029">Negative</span><span style="--c:#ffe7b7">Positive</span><span style="--c:#556e87">Pending</span><span id="added" style="--c:#58dcb2">Extra positive</span><span style="--c:#b7c4c2">Unlabelled</span></div>
+<section aria-live="polite"><div class="readout"><div>Model calls used<strong id="calls"></strong></div><div>Labelled coverage<strong id="coverage"></strong></div><div>Extra decisions<strong id="gain"></strong></div><div>Changed at finish<strong id="flips"></strong></div></div>
+<p id="errors"></p><p id="patches"></p></section>
+<aside><details><summary>How to interpret these results</summary>
+<p>This page replays CPU runs at a 0.50 threshold. For each unfinished tile, the program substitutes both extreme probabilities in turn and keeps a decision only when both agree. No label enters this calculation. Changing the selected model or input invalidates that comparison.</p>
+<p>Coverage counts labelled pixels in the selected sample. The two methods use identical tile predictions. Row order, overlap area and normalized blend weight determine which tiles finish first. Locations inside a connected group keep their geometry. Blank gutters separate groups and unsampled areas.</p>
+<p>Each eligible 32 × 32 square contains at least 32 positive validation labels. A complete square has no pending pixels. This exploratory count measures local coverage. It cannot tell us whether a reader saw a letter.</p>
+<p>All three models use a common depth, normalization and tiler. Five absent keys on PHerc. 814 stay fixed to Zarr zero fill. Only thresholds are stable. Neither ink nor text is authenticated. The figures are measured previews. Use the Python module on your own data.</p></details></aside>
+</main><footer>Vesuvius Challenge data · CC BY-NC 4.0 · INT8 exports via Vesuvius Lite
+<a href="https://github.com/kiranrichdad-lab/inkbatch/blob/main/NOTICE.md">Credits</a><a href="https://github.com/kiranrichdad-lab/inkbatch/blob/main/evidence/early.csv">All 675 checks</a><a href="https://github.com/kiranrichdad-lab/inkbatch/issues">Report a result</a></footer>
+<script type="application/json" id="results">/*DATA*/</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), [stats,plots]=JSON.parse(by('results').textContent), fmt=n=>n.toLocaleString('en-US');
+function show(){
+ const tag=by('scroll').value,path=by('model').value+'/'+tag+'/',key=path+by('order').value, d=stats[key], mark=by('extra').checked;
+ const assign=(id,k)=>{by(id).src='data:image/png;base64,'+plots[k]};
+ assign('mask',key+'-mask');assign('early',key+(mark?'-extra':'-preview'));assign('final',path+'final');assign('labels','reader-v3/'+tag+'/labels');
+ by('added').hidden=!mark;
+ const pct=n=>(100*n/d.valid).toFixed(1)+'%';
+ by('calls').textContent=d.calls+' / '+d.total;by('coverage').textContent=pct(d.full_support)+' → '+pct(d.retained);by('flips').textContent=fmt(d.reversals);by('gain').textContent='+'+fmt(d.retained-d.full_support);
+ by('errors').textContent=fmt(d.errors)+' of '+fmt(d.retained)+' stable predictions disagree with public labels, including '+fmt(d.extra_errors)+' of the extra decisions.';
+ by('patches').textContent='Complete 32 × 32 squares with labelled ink increased from '+d.complete_patches+' to '+d.decided_patches+' out of '+d.eligible_patches+'.';
+ if(d.complete_patches===d.decided_patches)by('patches').textContent='Both previews fully cover '+d.decided_patches+' of '+d.eligible_patches+' eligible 32 × 32 squares with labelled ink.';
+}
+for(const k of ['scroll','model','order','extra'])by(k).addEventListener('change',show);show()
+</script></body></html>
